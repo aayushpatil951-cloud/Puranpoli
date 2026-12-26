@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Puranpoliii ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(145deg,#350510,#8d1837,#450914);
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #762039;
+  overflow-x: hidden;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  animation: rise 6s linear forwards;
+  opacity: .7;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+  animation: fade .7s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(145deg,#fff6ed,#ffe3e5);
+  border: 1px solid #ffd1d5;
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 20px 65px #16000680;
+  position: relative;
+  z-index: 2;
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #ae4a61;
+  font-weight: 700;
+}
+
+.cat {
+  font-size: 65px;
+  margin: 20px 0 8px;
+  animation: float 2.5s infinite;
+}
+
+h1 {
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(35px,10vw,48px);
+  line-height: 1.2;
+  color: #921c3e;
+  margin: 12px 0;
+}
+
+h1 span {
+  color: #d34d6c;
+}
+
+h2 {
+  font-family: 'Playfair Display',serif;
+  color: #9a2443;
+  font-size: 22px;
+  margin: 18px 0;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 20px 0;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #784054;
+  margin: 12px 0;
+}
+
+.hand {
+  font-family: 'Caveat',cursive;
+  color: #b62e51;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.marathi {
+  font-family: 'Caveat',cursive;
+  font-size: 23px;
+  color: #a62b4a;
+  background: #fce0e2;
+  padding: 14px;
+  border-radius: 16px;
+  margin: 20px 0;
+  line-height: 1.4;
+}
+
+.gift,.cake {
+  font-size: 55px;
+  margin: 20px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+button {
+  border: none;
+  padding: 15px 20px;
+  border-radius: 50px;
+  background: linear-gradient(120deg,#991937,#dc4d6a);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 6px 18px #a72d493b;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.secondary {
+  background: #f6d2d8;
+  color: #922a48;
+  border: 1px solid #e7abb7;
+  box-shadow: none;
+}
+
+small {
+  display: block;
+  margin-top: 20px;
+  font-family: 'Caveat',cursive;
+  font-size: 18px;
+  color: #a44a60;
+}
+
+.response {
+  font-family: 'Caveat',cursive;
+  font-size: 24px;
+  color: #bc3154;
+  animation: fade .5s;
+}
+
+.divider {
+  font-size: 25px;
+  color: #cb5670;
+  margin: 20px;
+}
+
+.final-message {
+  text-align: left;
+  animation: fade .6s;
+}
+
+.final-message h2 {
+  text-align: center;
+}
+
+.final-message .hand {
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.celebration {
+  display: none;
+  background: #ffe1e3;
+  border-radius: 18px;
+  padding: 15px;
+  margin-top: 15px;
+  animation: fade .5s;
+}
+
+.celebration.show {
+  display: block;
+}
+
+.balloons {
+  font-size: 36px;
+  animation: float 1s infinite;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  z-index: 10;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:380px) {
+  .card { padding: 27px 17px; }
+  p { font-size: 13px; }
+  .hand,.marathi { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- SLIDE 1 -->
+
+<section class="screen active" id="slide1">
+<div class="card">
+
+<div class="label">A LITTLE SURPRISE FOR YOU</div>
+
+<div class="cat">🐱</div>
+
+<h1>Heyyy<br><span>Puranpoliii!</span></h1>
+
+<p class="hand">
+Sooo, I have a tiny little gift request from you...
+</p>
+
+<div class="gift">🎁</div>
+
+<h2>Will you give me a gift?</h2>
+
+<p>
+All I want is your cutest smile.
+That's it. Nothing else! ❤️
+</p>
+
+<div class="marathi">
+"Tujha ek cute smile, ani maza divas perfect!"
+</div>
+
+<h3>So, shall we open your gift?</h3>
+
+<div class="buttons">
+<button onclick="openBirthday()">YESSS! 💗</button>
+<button class="secondary" onclick="sayNo()">NO 🙈</button>
+</div>
+
+<p class="response" id="noResponse"></p>
+
+<small>Made with lots of friendship ♡</small>
+
+</div>
+</section>
+
+<!-- SLIDE 2 -->
+
+<section class="screen" id="slide2">
+<div class="card">
+
+<div class="label">TODAY IS ALL ABOUT YOU</div>
+
+<div class="cat">🐈</div>
+
+<h1>HAPPY<br><span>BIRTHDAY!</span></h1>
+
+<h2>Harshuuuu! ❤️</h2>
+
+<div class="cake">🎂</div>
+
+<p class="hand">
+Another year of your existence,
+another year of making this world
+a little more beautiful!
+</p>
+
+<p>
+May your days be filled with happiness,
+your heart with peace, and your life
+with countless reasons to smile.
+</p>
+
+<div class="marathi">
+"Tu nehmi ashich hasat raha,
+tujhya saglya wishes purna hou de,
+ani life madhe khup saara happiness yeu de!"
+</div>
+
+<div class="buttons">
+<button onclick="celebrate()">HAPPY BIRTHDAY 🎉</button>
+<button class="secondary" onclick="showSlide(3)">THANK YOU 💌</button>
+</div>
+
+<div class="celebration" id="celebration">
+<div class="balloons">🎈 🎊 🎈 🎉 🎈</div>
+<h2>YAYYYYY! 🥳</h2>
+<p>It's your special day, Harshu!</p>
+<div class="hand">Keep smiling, birthday girl! ❤️</div>
+</div>
+
+<small>Stay happy, stay magical! 🐾</small>
+
+</div>
+</section>
+
+<!-- SLIDE 3 -->
+
+<section class="screen" id="slide3">
+<div class="card">
+
+<div class="label">ONE LITTLE HEARTFELT NOTE</div>
+
+<div class="cat">💌</div>
+
+<h1>A new year,<br><span>A new beginning!</span></h1>
+
+<p>
+Harshu, I know you have passed through some tough times.
+Maybe everything wasn't as easy as you wished it to be.
+</p>
+
+<p>
+But hey, don't worry. A new year has started,
+and I genuinely hope this year brings you peace,
+happiness, beautiful opportunities and all the
+little things your heart wishes for.
+</p>
+
+<div class="marathi">
+"Junya goshti mage sodun de,
+ya varshi swatahsathi jag,
+khup has, khup enjoy kar,
+karan tu khup kahi changlya goshtinsathi deserve kartes!"
+</div>
+
+<div class="divider">♡ ♡ ♡</div>
+
+<button id="wishButton" onclick="showLastWish()">
+ONE LAST WISH 💗
+</button>
+
+<div class="final-message hidden" id="lastWish">
+
+<h2>One last thing...</h2>
+
+<p>
+I don't know if I say this often, but I'm genuinely
+grateful to have you in my life.
+</p>
+
+<p>
+Somewhere along the way, talking to you,
+sharing random things, laughing over silly stuff
+and checking on you became a routine of my life.
+</p>
+
+<p>
+You've become a beautiful part of my everyday life,
+and I really hope I never ever lose this bond
+that we share.
+</p>
+
+<p class="marathi">
+"Aplya friendship la asach japaychay mala.
+Kiti hi busy zhalo tari apla bond asach rahu de.
+Thank you for being a part of my life!"
+</p>
+
+<h2>Once again, HAPPY BIRTHDAY! ❤️</h2>
+
+<p class="hand">
+Keep smiling, Puranpoliii.
+The world needs more of your smiles! 🐱
+</p>
+
+</div>
+
+<button class="secondary" onclick="restart()">
+↺ READ AGAIN
+</button>
+
+<small>Forever grateful for this friendship ♡</small>
+
+</div>
+</section>
+
+<script>
+
+// SLIDE NAVIGATION
+
+function showSlide(number) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+  });
+
+  document.getElementById('slide' + number)
+    .classList.add('active');
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// NO BUTTON
+
+let noCount = 0;
+
+const messages = [
+  "Areeee! Smile tar de naaa! 🥺",
+  "Puranpoliii, evdha bhaav nako khaus! 😂",
+  "Ek cute smile tar banta hai boss! ❤️",
+  "Okay fine... pan smile karayla visru nakos! 🐱"
+];
+
+function sayNo() {
+  noCount++;
+  document.getElementById('noResponse').innerText =
+    messages[Math.min(noCount - 1, messages.length - 1)];
+}
+
+// CAT MEOW SOUND
+
+function meow() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(650, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    300, ctx.currentTime + 0.35
+  );
+
+  gain.gain.setValueAtTime(0.001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.2, ctx.currentTime + 0.05
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, ctx.currentTime + 0.5
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start();
+  osc.stop(ctx.currentTime + 0.5);
+}
+
+// YES BUTTON
+
+function openBirthday() {
+  showSlide(2);
+
+  setTimeout(() => {
+    meow();
+  }, 400);
+}
+
+// HAPPY BIRTHDAY TUNE
+
+function playBirthdayTune() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const notes = [
+    [262,.3],[262,.3],[294,.6],
+    [262,.6],[349,.6],[330,1],
+    [262,.3],[262,.3],[294,.6],
+    [262,.6],[392,.6],[349,1],
+    [262,.3],[262,.3],[523,.6],
+    [440,.6],[349,.6],[330,.6],
+    [294,1]
+  ];
+
+  let time = ctx.currentTime;
+
+  notes.forEach(([frequency,duration]) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(.12,time);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,time + duration * .9
+    );
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(time);
+    osc.stop(time + duration);
+
+    time += duration + .06;
+  });
+}
+
+// CONFETTI
+
+function createConfetti() {
+  const symbols = ['🎉','🎊','❤️','💗','✨','🎈'];
+
+  for(let i=0;i<65;i++) {
+    const item = document.createElement('div');
+
+    item.className = 'confetti';
+    item.innerText = symbols[
+      Math.floor(Math.random()*symbols.length)
+    ];
+
+    item.style.left = Math.random()*100 + 'vw';
+    item.style.fontSize = (18+Math.random()*20)+'px';
+    item.style.animationDuration = (2+Math.random()*3)+'s';
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(),5000);
+  }
+}
+
+// CELEBRATION BUTTON
+
+function celebrate() {
+  const box = document.getElementById('celebration');
+
+  box.classList.add('show');
+
+  playBirthdayTune();
+  createConfetti();
+}
+
+// FINAL WISH
+
+function showLastWish() {
+  document.getElementById('lastWish')
+    .classList.remove('hidden');
+
+  document.getElementById('wishButton')
+    .classList.add('hidden');
+}
+
+// READ AGAIN
+
+function restart() {
+  noCount = 0;
+
+  document.getElementById('noResponse').innerText = '';
+  document.getElementById('lastWish').classList.add('hidden');
+  document.getElementById('wishButton').classList.remove('hidden');
+  document.getElementById('celebration').classList.remove('show');
+
+  showSlide(1);
+}
+
+// FLOATING HEARTS
+
+setInterval(() => {
+  const heart = document.createElement('div');
+
+  heart.className = 'heart';
+  heart.innerText = ['❤️','💗','💕','🐾'][
+    Math.floor(Math.random()*4)
+  ];
+
+  heart.style.left = Math.random()*100+'vw';
+  heart.style.fontSize = (14+Math.random()*20)+'px';
+
+  document.getElementById('hearts').appendChild(heart);
+
+  setTimeout(() => heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
